@@ -4,12 +4,17 @@ from discord.ui import View, Button
 import sqlite3
 from tabulate import tabulate  
 import asyncio
+from dotenv import load_dotenv
+import os
+
+
 
 # 🔒 Global DB lock to prevent "database is locked" errors
 db_lock = asyncio.Lock()
 
 # 🔑 Your bot token
-TOKEN ="MTM0NjkzODcyMDA3MDQwMjA1OQ.G5PwQn.JfZ_tFpWHtz6K44kaCrjGlnJUO3VTTqDeRZBOc"
+load_dotenv()
+TOKEN= os.getenv("TOKEN")
 
 # ✅ Enable Discord intents
 intents = discord.Intents.default()
