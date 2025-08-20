@@ -1,0 +1,58 @@
+ID,Topic,Difficulty,Question,Correct Answer,Related Tables
+1,SELECT,easy,Retrieve all users from the database.,SELECT * FROM users;,users
+2,SELECT,easy,Get the names and cities of all users.,"SELECT name, city FROM users;",users
+3,SELECT,easy,Fetch all products with their names and prices.,"SELECT product_name, price FROM products;",products
+4,SELECT,easy,Find users who live in Mumbai.,SELECT * FROM users WHERE city = 'Mumbai';,users
+5,SELECT,easy,Get the department and salary of all employees.,"SELECT department, salary FROM employees;",employees
+6,JOINS,easy,List all users with their corresponding orders.,"SELECT users.name, orders.order_id FROM users JOIN orders ON users.user_id = orders.user_id;","users, orders"
+7,JOINS,easy,Retrieve products that have been ordered at least once.,SELECT DISTINCT products.product_name FROM products JOIN orders ON products.product_id = orders.product_id;,"products, orders"
+8,AGGREGATES,easy,Count the total number of users.,SELECT COUNT(*) FROM users;,users
+9,AGGREGATES,easy,Find the total number of orders placed.,SELECT COUNT(*) FROM orders;,orders
+10,AGGREGATES,easy,Calculate the average salary of employees.,SELECT AVG(salary) FROM employees;,employees
+11,CASE WHEN,easy,"Label employees as 'High', 'Medium', or 'Low' based on salary.","SELECT name, CASE WHEN salary > 1000000 THEN 'High' WHEN salary BETWEEN 600000 AND 1000000 THEN 'Medium' ELSE 'Low' END AS salary_category FROM employees;",employees
+12,JOINS,medium,Find all users along with the number of orders they placed.,"SELECT users.name, COUNT(orders.order_id) FROM users LEFT JOIN orders ON users.user_id = orders.user_id GROUP BY users.user_id;","users, orders"
+13,AGGREGATES,medium,Calculate the total revenue generated from transactions.,SELECT SUM(amount_spent) FROM transactions;,transactions
+14,WINDOW FUNCTIONS,medium,Rank employees by salary.,"SELECT name, salary, RANK() OVER (ORDER BY salary DESC) AS salary_rank FROM employees;",employees
+15,SUBQUERY,medium,Find employees earning more than the average salary.,SELECT * FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);,employees
+16,JOINS,hard,Find all products that have never been ordered.,SELECT * FROM products WHERE product_id NOT IN (SELECT DISTINCT product_id FROM orders);,"products, orders"
+17,CTE,hard,Find the top 3 highest earning employees using CTE.,"WITH RankedEmployees AS (SELECT name, salary, RANK() OVER (ORDER BY salary DESC) AS rank FROM employees) SELECT name, salary FROM RankedEmployees WHERE rank <= 3;",employees
+18,WINDOW FUNCTIONS,hard,Find the monthly revenue trend for each restaurant.,"SELECT rest_id, txn_date, amount_spent, SUM(amount_spent) OVER (PARTITION BY rest_id ORDER BY txn_date) AS running_revenue FROM transactions;",transactions
+19,SELECT,medium,Find the second-highest salary from employees,SELECT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1;,employees
+20,JOINS,easy,List the names of all products and their corresponding quantities ordered.,"SELECT products.product_name, orders.quantity FROM products JOIN orders ON products.product_id = orders.product_id;","products,orders"
+21,SELECT,easy,List all restaurant names and their cities.,"SELECT rest_name, city FROM restaurants;",restaurants
+22,SELECT,easy,Show the product names and prices of all products that belong to the 'Electronics' category.,"SELECT product_name, price FROM products WHERE category = 'Electronics';",products
+23,SELECT,hard,List the names and departments of employees who joined between 2019 and 2021 and work in departments starting with the letter 'E'.,"SELECT name, department FROM employees WHERE join_date BETWEEN '2019-01-01' AND '2021-12-31' AND department LIKE 'E%';",employees
+24,SELECT,medium,"Show the unique cities where users are either younger than 25 or earn more than ₹800000, ordered alphabetically. Limit the result to the top 5 cities.",SELECT DISTINCT city FROM users WHERE age < 25 OR salary > 800000 ORDER BY city LIMIT 5;,users
+25,SELECT,easy,"List the names and salaries of users who live in either Delhi, Pune, or Kolkata.","SELECT name, salary FROM users WHERE city IN ('Delhi', 'Pune', 'Kolkata');",users
+26,SELECT,easy,"List the names and salaries of users who live in either Delhi, Pune, or Kolkata.","SELECT name, salary FROM users WHERE city IN ('Delhi', 'Pune', 'Kolkata');",users
+27,SELECT,easy,Find product names that contain the word 'Phone'.,SELECT product_name FROM products WHERE product_name LIKE '%Phone%';,products
+28,SELECT,easy,List names and cities of users who live in either Mumbai or Chennai.,"SELECT name, city FROM users WHERE city = 'Mumbai' OR city = 'Chennai';",users
+29,SELECT,easy,Get names of employees who joined before 2020.,SELECT name FROM employees WHERE join_date < '2020-01-01';,employees
+30,SELECT,easy,Show product IDs and quantities for orders with more than 2 items.,"SELECT product_id, quantity FROM orders WHERE quantity > 2;",orders
+31,SELECT,medium,List the top 3 highest earning employees.,"SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 3;",employees
+32,SELECT,medium,Find users whose salary is between 600000 and 800000 and show them in ascending order of salary.,"SELECT name, salary FROM users WHERE salary BETWEEN 600000 AND 800000 ORDER BY salary ASC;",users
+33,SELECT,easy,Get a list of all distinct product categories.,SELECT DISTINCT category FROM products;,products
+34,SELECT,medium,Show employees who are in Engineering or Sales department and have a salary greater than 800000.,"SELECT name, department, salary FROM employees WHERE (department = 'Engineering' OR department = 'Sales') AND salary > 800000;",employees
+35,SELECT,medium,List all orders placed between Feb and April 2024.,"SELECT order_id, order_date, user_id FROM orders WHERE order_date BETWEEN '2024-02-01' AND '2024-04-30';",orders
+36,JOINS,easy,Show product names along with the names of users who ordered them.,"SELECT users.name, products.product_name FROM orders JOIN users ON orders.user_id = users.user_id JOIN products ON orders.product_id = products.product_id;","orders, users, products"
+37,JOINS,easy,List the names of all products and their ordered quantities.,"SELECT products.product_name, orders.quantity FROM products JOIN orders ON products.product_id = orders.product_id;","products, orders"
+38,JOINS,medium,Show users and the restaurants they visited.,"SELECT users.name, restaurants.rest_name FROM transactions JOIN users ON transactions.user_id = users.user_id JOIN restaurants ON transactions.rest_id = restaurants.rest_id;","transactions, users, restaurants"
+39,JOINS,medium,Find total order amount spent by each user.,"SELECT users.name, SUM(orders.total_amount) AS total_spent FROM users JOIN orders ON users.user_id = orders.user_id GROUP BY users.user_id;","users, orders"
+40,JOINS,medium,Count how many restaurants each user visited.,"SELECT users.name, COUNT(DISTINCT restaurants.rest_id) AS restaurants_visited FROM users JOIN transactions ON users.user_id = transactions.user_id JOIN restaurants ON transactions.rest_id = restaurants.rest_id GROUP BY users.user_id;","users, transactions, restaurants"
+41,JOINS,medium,Show all products and how many times they’ve been ordered (even 0).,"SELECT products.product_name, COUNT(orders.order_id) AS order_count FROM products LEFT JOIN orders ON products.product_id = orders.product_id GROUP BY products.product_id;","products, orders"
+42,AGGREGATES,medium,Find number of employees and average salary per department.,"SELECT department, COUNT(*) AS num_employees, AVG(salary) AS avg_salary FROM employees GROUP BY department;",employees
+43,AGGREGATES,easy,Find how many products are in each category.,"SELECT category, COUNT(*) AS product_count FROM products GROUP BY category;",products
+44,AGGREGATES,easy,Get number of users in each city.,"SELECT city, COUNT(*) AS user_count FROM users GROUP BY city;",users
+45,AGGREGATES,easy,Find total spending per user.,"SELECT user_id, SUM(total_amount) AS total_spent FROM orders GROUP BY user_id;",orders
+46,AGGREGATES,easy,Count employees by join year.,"SELECT strftime('%Y', join_date) AS join_year, COUNT(*) AS employee_count FROM employees GROUP BY join_year;",employees
+47,AGGREGATES,easy,Calculate average restaurant rating per city.,"SELECT city, AVG(rating) AS avg_rating FROM restaurants GROUP BY city;",restaurants
+48,AGGREGATES,medium,List departments with more than 1 employee and avg salary > 800000.,"SELECT department, COUNT(*) AS num_employees, AVG(salary) AS avg_salary FROM employees GROUP BY department HAVING COUNT(*) > 1 AND AVG(salary) > 800000;",employees
+49,AGGREGATES,medium,Find users who placed more than 1 order and their total spend.,"SELECT user_id, COUNT(*) AS num_orders, SUM(total_amount) AS total_spent FROM orders GROUP BY user_id HAVING COUNT(*) > 1;",orders
+50,AGGREGATES,medium,Get average salary of users from Delhi or Mumbai.,"SELECT city, AVG(salary) AS avg_salary FROM users WHERE city IN ('Delhi', 'Mumbai') GROUP BY city;",users
+51,AGGREGATES,medium,Count employees joined between 2020 and 2022.,SELECT COUNT(*) FROM employees WHERE join_date BETWEEN '2020-01-01' AND '2022-12-31';,employees
+52,AGGREGATES,medium,List products with average quantity > 1.5 per order.,"SELECT product_id, AVG(quantity) AS avg_qty FROM orders GROUP BY product_id HAVING AVG(quantity) > 1.5;",orders
+53,CASE_WHEN,easy,Categorize users based on salary.,"SELECT name, salary, CASE WHEN salary < 600000 THEN 'Low' WHEN salary BETWEEN 600000 AND 800000 THEN 'Medium' ELSE 'High' END AS salary_category FROM users;",users
+54,CASE_WHEN,easy,"Label restaurants as Excellent, Good, or Average based on rating.","SELECT rest_name, rating, CASE WHEN rating >= 4.5 THEN 'Excellent' WHEN rating >= 4.0 THEN 'Good' ELSE 'Average' END AS rating_level FROM restaurants;",restaurants
+55,CASE_WHEN,easy,Tag employees as Tech (engineering and IT) or Non-Tech based on department.,"SELECT name, department, CASE WHEN department IN ('Engineering', 'IT') THEN 'Tech' ELSE 'Non-Tech' END AS dept_type FROM employees;",employees
+56,CASE_WHEN,medium,"Classify users as Big or Small Spenders based on total spending in orders. A user is a Big Spender if their total spent is more than 1,00,000; otherwise, they are a Small Spender.","SELECT users.name, SUM(orders.total_amount) AS total_spent, CASE WHEN SUM(orders.total_amount) > 100000 THEN 'Big Spender' ELSE 'Small Spender' END AS spender_type FROM users JOIN orders ON users.user_id = orders.user_id GROUP BY users.user_id;","users, orders"
+57,CASE_WHEN,medium,"Tag employees by salary and joining year — High if salary > 10L, Medium if >7L, else Low; Old if joined before 2020.","SELECT name, salary, join_date, CASE WHEN salary > 1000000 THEN 'High' WHEN salary > 700000 THEN 'Medium' ELSE 'Low' END AS salary_band, CASE WHEN join_date < '2020-01-01' THEN 'Old' ELSE 'New' END AS join_status FROM employees;",employees
