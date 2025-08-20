@@ -15,6 +15,9 @@ db_lock = asyncio.Lock()
 # 🔑 Your bot token
 load_dotenv()
 TOKEN= os.getenv("TOKEN")
+announcement_channel_id = int(os.getenv("ANNOUNCEMENT_CHANNEL_ID"))
+sql_challenge_channel_id = int(os.getenv("SQL_CHALLENGE_CHANNEL_ID"))
+ADMIN_USER_ID = int(os.getenv("ADMIN_USER_ID"))
 
 # ✅ Enable Discord intents
 intents = discord.Intents.default()
@@ -25,7 +28,7 @@ intents.dm_messages = True
 
 bot = commands.Bot(command_prefix="!", intents=intents, help_command=None, case_insensitive=True)
 
-announcement_channel_id = 1353463786425679893  # Replace with your actual announcement channel ID
+announcement_channel_id = sql_challenge_channel_id  # Replace with your actual announcement channel ID
 
 # Store active questions for each user
 active_questions = {}  # Key = user_id, Value = {"question": ..., "correct_answer": ...}
@@ -346,7 +349,7 @@ import difflib
 @bot.command()
 async def answer(ctx, *, user_query):
     user = ctx.author
-    sql_challenge_channel = bot.get_channel(1353463786425679893)
+    sql_challenge_channel = bot.get_channel(sql_challenge_channel_id)
 
     if user.id not in active_questions:
         await user.send("⚠️ No active question found. Start one using `!sql`.")
@@ -504,7 +507,7 @@ async def on_message(message):
     user = message.author
 
     # ✅ Check if message is in `#sql-challenge`
-    sql_challenge_channel_id = 1353463786425679893  # Replace with the actual ID
+    sql_challenge_channel_id = sql_challenge_channel_id  # Replace with the actual ID
     allowed_commands = ["!profile", "!leaderboard", "!sqlhelp", "!setupchallenge"]
 
     if channel.id == sql_challenge_channel_id:
@@ -885,7 +888,7 @@ import discord
 from discord.ext import commands
 
 # ✅ Replace this with your Discord User ID
-ADMIN_USER_ID = 961192324975702097  # ⚠️ Change this to your actual Discord user ID
+ADMIN_USER_ID = ADMIN_USER_ID  # ⚠️ Change this to your actual Discord user ID
 
 import csv
 import os
@@ -894,7 +897,7 @@ import discord
 from discord.ext import commands
 
 # ✅ Replace with your actual Discord User ID
-ADMIN_USER_ID = 961192324975702097  # Replace this with your Discord ID
+ADMIN_USER_ID = ADMIN_USER_ID  # Replace this with your Discord ID
 
 @bot.command()
 async def addquestion(ctx, *, content):
@@ -905,7 +908,7 @@ async def addquestion(ctx, *, content):
     !addquestion SUBQUERY hard Find the second-highest salary from employees | SELECT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1; | employees
     """
     # ✅ Only allow the admin to run this
-    if ctx.author.id != 961192324975702097:  # Replace with your actual Discord ID
+    if ctx.author.id != ADMIN_USER_ID:  # Replace with your actual Discord ID
         await ctx.send("❌ You are not authorized to use this command.")
         return
 
@@ -1012,7 +1015,7 @@ async def exportcsv(ctx):
     """Exports user activity, progress, and leaderboard data to a CSV file. Restricted to the admin only."""
     
     # ✅ Ensure only you can use this command
-    if ctx.author.id != 961192324975702097:
+    if ctx.author.id != ADMIN_USER_ID:
         await ctx.send("❌ You do not have permission to use this command!")
         return
 
@@ -1065,7 +1068,7 @@ async def exportcsv(ctx):
 async def exportquestions(ctx):
     """Admin-only command to export all SQL questions to a CSV file."""
 
-    if ctx.author.id != 961192324975702097:  # Replace with your actual admin ID
+    if ctx.author.id != ADMIN_USER_ID:  # Replace with your actual admin ID
         await ctx.send("❌ You are not authorized to use this command.")
         return
 
@@ -1100,7 +1103,7 @@ async def importcsv(ctx):
     Admin-only command to import SQL questions from a CSV.
     CSV format: ID, Topic, Difficulty, Question, Correct Answer, Related Tables
     """
-    if ctx.author.id != 961192324975702097:
+    if ctx.author.id != ADMIN_USER_ID:
         await ctx.send("❌ You are not authorized to use this command.")
         return
 
@@ -1168,7 +1171,7 @@ async def skipredo(ctx):
 @bot.command()
 async def deletequestion(ctx, question_id: int):
     """Admin-only command to delete a question by its ID."""
-    if ctx.author.id != 961192324975702097:
+    if ctx.author.id != ADMIN_USER_ID:
         await ctx.send("❌ You are not authorized to use this command.")
         return
 
